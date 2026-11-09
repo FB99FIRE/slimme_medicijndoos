@@ -3,7 +3,7 @@
 
 #define LDRPIN 26
 #define buzzerPin 14
-#define LDR_THRESHOLD 500
+#define LDR_THRESHOLD 1000
 
 // RTOS-objecten, worden in setup() aangemaakt.
 SemaphoreHandle_t lcdMutex;            // beschermt het LCD, dat door meerdere tasks wordt gebruikt
@@ -71,7 +71,8 @@ void setup()
 
   myservo.attach(32);
   pinMode(buzzerPin, OUTPUT);
-  // De buzzer gebruikt de tone()-functie, die een timer gebruikt. De ESP32 heeft meerdere timers, dus we kunnen een andere timer gebruiken dan de servo. We kiezen hier voor kanaal 2.
+  // De buzzer gebruikt de tone()-functie, die een timer gebruikt. De ESP32 heeft meerdere timers,
+  // dus we kunnen een andere timer gebruiken dan de servo. We kiezen hier voor kanaal 2.
   setToneChannel(2);
   // Prioriteiten:
   // - ServoBuzzer (3): hoogste, moet direct reageren als het alarm afgaat.
@@ -336,7 +337,7 @@ void vServoBuzzerTask(void *pvParameters)
       }
     }
 
-    // 3. '#' ingedrukt: buzzer uit en de servo sluit de doos    noTone(buzzerPin);
+    // 3. '#' ingedrukt: sluitDoosSemaphore is vrij gegeven waardoor de buzzer uit kan worden gezet, de doos sluit en de buzzer stil wordt gezet/
     noTone(buzzerPin);
     sluitDoos();
 
