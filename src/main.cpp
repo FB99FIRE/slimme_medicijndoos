@@ -3,7 +3,7 @@
 
 #define LDRPIN 26
 #define buzzerPin 14
-#define LDR_THRESHOLD 1000
+#define LDR_THRESHOLD 3500
 
 // RTOS-objecten, worden in setup() aangemaakt.
 SemaphoreHandle_t lcdMutex;            // beschermt het LCD, dat door meerdere tasks wordt gebruikt
@@ -357,7 +357,7 @@ void vLDRTask(void *pvParameters)
   while (true)
   {
     int LDRValue = analogRead(LDRPIN);
-    lichtGezien = (LDRValue < LDR_THRESHOLD);
+    lichtGezien = (LDRValue > LDR_THRESHOLD);
     vTaskDelay(pdMS_TO_TICKS(100));
   }
 }
